@@ -115,8 +115,8 @@ const PLAYGROUND_FIELDS: FormFieldSchema[] = [
     key: "budget_estimate",
     type: "currency",
     label: "Estimated Project Budget",
-    currency: "USD",
-    placeholder: "15000",
+    currency: "INR",
+    placeholder: "25000",
   },
   {
     key: "brief_doc",
@@ -161,10 +161,10 @@ const AI_PRESETS: Record<string, { title: string; fields: { label: string; type:
 };
 
 const DATA_STUDIO_ROWS = [
-  { id: "REC-401", org: "Apex Robotics", owner: "Meera Nair", score: 94, amount: "$28,400", status: "Approved" },
-  { id: "REC-402", org: "Vanguard Bio", owner: "Liam Chen", score: 88, amount: "$42,000", status: "In Review" },
-  { id: "REC-403", org: "Kiteworks Studio", owner: "Rohan Verma", score: 76, amount: "$14,500", status: "New" },
-  { id: "REC-404", org: "Solstice Energy", owner: "Elena Rostova", score: 97, amount: "$64,000", status: "Approved" },
+  { id: "REC-401", org: "Apex Robotics", owner: "Meera Nair", score: 94, amount: "₹28,400", status: "Approved" },
+  { id: "REC-402", org: "Vanguard Bio", owner: "Liam Chen", score: 88, amount: "₹42,000", status: "In Review" },
+  { id: "REC-403", org: "Kiteworks Studio", owner: "Rohan Verma", score: 76, amount: "₹14,500", status: "New" },
+  { id: "REC-404", org: "Solstice Energy", owner: "Elena Rostova", score: 97, amount: "₹64,000", status: "Approved" },
 ];
 
 const ECOSYSTEM_MODULES = [
@@ -307,8 +307,8 @@ const PRICING_TIERS = [
   {
     name: "Pro Studio",
     badge: "Most Popular",
-    monthly: 29,
-    annual: 23,
+    monthly: 99,
+    annual: 79,
     desc: "For growing teams automating intake, documents, AI insights & workflows.",
     features: [
       "Everything in Starter, unlimited rows",
@@ -318,15 +318,15 @@ const PRICING_TIERS = [
       "Git-style Versions, branches & rollbacks",
       "Priority email & webhook retries",
     ],
-    cta: "Launch Pro Trial",
+    cta: "Start Pro at ₹99",
     to: "/register",
     highlighted: true,
   },
   {
     name: "Enterprise",
-    badge: "Custom Scale",
-    monthly: 99,
-    annual: 79,
+    badge: "Best Value",
+    monthly: 199,
+    annual: 159,
     desc: "Dedicated governance, white-label agency controls & compliance guarantees.",
     features: [
       "Unlimited workspaces & Agency Console",
@@ -335,7 +335,7 @@ const PRICING_TIERS = [
       "Dedicated REST API rate limits & SLAs",
       "White-label branding & custom CNAMEs",
     ],
-    cta: "Talk to Sales",
+    cta: "Go Enterprise",
     to: "/pricing",
     highlighted: false,
   },
@@ -409,7 +409,7 @@ export const LandingPage: React.FC = () => {
   const [copiedApi, setCopiedApi] = useState(false);
 
   // Pricing & FAQ
-  const [annualBilling, setAnnualBilling] = useState(true);
+  const [annualBilling, setAnnualBilling] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Auto-cycle hero showcase
@@ -741,10 +741,10 @@ export const LandingPage: React.FC = () => {
                           <div className="grid grid-cols-2 gap-3">
                             <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800">
                               <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5">
-                                Deal Value (USD)
+                                Deal Value (INR)
                               </div>
                               <div className="h-8 rounded-lg bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 px-2.5 flex items-center text-xs font-mono text-zinc-700 dark:text-zinc-300">
-                                $48,000.00
+                                ₹48,000.00
                               </div>
                             </div>
                             <div className="p-3 rounded-xl border border-zinc-200 dark:border-zinc-800">
@@ -809,7 +809,7 @@ export const LandingPage: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-2 text-xs">
                           <span className="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 font-semibold">
-                            Total Pipeline: $148,900
+                            Total Pipeline: ₹1,48,900
                           </span>
                           <span className="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium">
                             Auto-Synced
@@ -1246,7 +1246,7 @@ export const LandingPage: React.FC = () => {
                     <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs">
                       <span className="font-medium text-zinc-700 dark:text-zinc-200">Estimated Annual Quote</span>
                       <span className="font-mono font-bold text-zinc-950 dark:text-white">
-                        ${(logicSeats * (logicPlan === "Enterprise" ? 79 : logicPlan === "Growth" ? 29 : 0) * 12).toLocaleString()}/yr
+                        ₹{(logicSeats * (logicPlan === "Enterprise" ? 199 : logicPlan === "Growth" ? 99 : 0)).toLocaleString("en-IN")}/mo
                       </span>
                     </div>
                   </div>
@@ -1794,7 +1794,7 @@ export const LandingPage: React.FC = () => {
                       className="text-4xl font-extrabold text-zinc-950 dark:text-white"
                       style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}
                     >
-                      ${annualBilling ? tier.annual : tier.monthly}
+                      ₹{annualBilling ? tier.annual : tier.monthly}
                     </span>
                     <span className="text-xs text-zinc-500">/ workspace / mo</span>
                   </div>
