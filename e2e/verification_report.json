@@ -1,0 +1,267 @@
+{
+  "total_checks": 31,
+  "passed": 31,
+  "failed": 0,
+  "console_errors_count": 2,
+  "page_errors_count": 0,
+  "api_errors_count": 2,
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "page_errors": [],
+  "api_errors": [
+    "404 http://localhost:5173/api/v1/ai/agents/observability/",
+    "404 http://localhost:5173/api/v1/ai/agents/observability/"
+  ],
+  "results": [
+    {
+      "group": "Preflight",
+      "name": "Backend Health (/api/v1/health/)",
+      "passed": true,
+      "duration_ms": 12,
+      "detail": "HTTP 200",
+      "screenshot": null
+    },
+    {
+      "group": "Preflight",
+      "name": "Canonical Field Types (/api/v1/forms/field-types/)",
+      "passed": true,
+      "duration_ms": 2,
+      "detail": "72 registered field types",
+      "screenshot": null
+    },
+    {
+      "group": "Preflight",
+      "name": "Frontend Server Reachable",
+      "passed": true,
+      "duration_ms": 2,
+      "detail": "HTTP 200 (http://localhost:5173)",
+      "screenshot": null
+    },
+    {
+      "group": "72-Fields",
+      "name": "Create & Publish 72-Field Form",
+      "passed": true,
+      "duration_ms": 19,
+      "detail": "Form e2e-72-field-verification-form-995e21 published with 72 fields",
+      "screenshot": null
+    },
+    {
+      "group": "72-Fields",
+      "name": "Upload 6 File Types + Submit All 72 Fields + Export CSV",
+      "passed": true,
+      "duration_ms": 55,
+      "detail": "All 72 fields submitted, validated, stored, and exported",
+      "screenshot": null
+    },
+    {
+      "group": "72-Fields",
+      "name": "Public Form UI Rendering (File Inputs & Canvases)",
+      "passed": true,
+      "duration_ms": 840,
+      "detail": "6 file upload inputs & 2 signature/drawing canvases rendered",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Overview (/app)",
+      "passed": true,
+      "duration_ms": 826,
+      "detail": "Rendered (1914 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Anvaya Studio (/app/forms)",
+      "passed": true,
+      "duration_ms": 842,
+      "detail": "Rendered (1002 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "AI Intelligence (/app/ai)",
+      "passed": true,
+      "duration_ms": 837,
+      "detail": "Rendered (1296 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Voice Forms (/app/voice)",
+      "passed": true,
+      "duration_ms": 835,
+      "detail": "Rendered (1424 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Data Studio (/app/data)",
+      "passed": true,
+      "duration_ms": 841,
+      "detail": "Rendered (941 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Flow Studio (/app/flows)",
+      "passed": true,
+      "duration_ms": 844,
+      "detail": "Rendered (1273 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Insights & BI (/app/insights)",
+      "passed": true,
+      "duration_ms": 837,
+      "detail": "Rendered (1449 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Anvaya Network (/app/network)",
+      "passed": true,
+      "duration_ms": 840,
+      "detail": "Rendered (1027 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Simulation Lab (/app/simulation)",
+      "passed": true,
+      "duration_ms": 837,
+      "detail": "Rendered (1120 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Versions (/app/versions)",
+      "passed": true,
+      "duration_ms": 837,
+      "detail": "Rendered (1135 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Experiments (/app/experiments)",
+      "passed": true,
+      "duration_ms": 843,
+      "detail": "Rendered (1027 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Applications (/app/apps)",
+      "passed": true,
+      "duration_ms": 842,
+      "detail": "Rendered (1034 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Blueprints (/app/blueprints)",
+      "passed": true,
+      "duration_ms": 841,
+      "detail": "Rendered (1302 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "AI Agents (/app/agents)",
+      "passed": true,
+      "duration_ms": 841,
+      "detail": "Rendered (1737 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Documents & PDF (/app/documents)",
+      "passed": true,
+      "duration_ms": 839,
+      "detail": "Rendered (1160 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "File Manager (/app/files)",
+      "passed": true,
+      "duration_ms": 835,
+      "detail": "Rendered (1097 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Marketplace (/app/marketplace)",
+      "passed": true,
+      "duration_ms": 830,
+      "detail": "Rendered (1398 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Developer Console (/app/developers)",
+      "passed": true,
+      "duration_ms": 833,
+      "detail": "Rendered (1132 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Teams & Orgs (/app/team)",
+      "passed": true,
+      "duration_ms": 835,
+      "detail": "Rendered (1155 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Agency Console (/app/agency)",
+      "passed": true,
+      "duration_ms": 822,
+      "detail": "Rendered (1147 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Custom Domains (/app/domains)",
+      "passed": true,
+      "duration_ms": 829,
+      "detail": "Rendered (1112 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Privacy Center (/app/privacy)",
+      "passed": true,
+      "duration_ms": 845,
+      "detail": "Rendered (1442 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Billing & Plans (/app/billing)",
+      "passed": true,
+      "duration_ms": 834,
+      "detail": "Rendered (1625 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "24-Modules",
+      "name": "Settings & 2FA (/app/settings)",
+      "passed": true,
+      "duration_ms": 834,
+      "detail": "Rendered (1035 chars)",
+      "screenshot": null
+    },
+    {
+      "group": "Responsive",
+      "name": "Mobile Viewport (/app/forms)",
+      "passed": true,
+      "duration_ms": 835,
+      "detail": "390px mobile layout clean (no horizontal overflow)",
+      "screenshot": null
+    }
+  ]
+}

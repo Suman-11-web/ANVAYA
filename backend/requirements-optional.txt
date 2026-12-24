@@ -1,0 +1,11 @@
+# Optional infrastructure packages for future AWS / upgraded deployment
+# Not required for PythonAnywhere Free initial deployment
+psycopg[binary]>=3.2.0
+redis>=5.2.0
+celery>=5.4.0
+channels>=4.2.0
+channels-redis>=4.2.0
+boto3>=1.35.0
+django-storages>=1.14.4
+gunicorn>=23.0.0
+pgvector>=0.3.6
