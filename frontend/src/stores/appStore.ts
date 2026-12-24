@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { apiRequest } from "../lib/api";
+import { ApiError, apiRequest } from "../lib/api";
 
 export interface UserProfile {
   id: string;
@@ -58,12 +58,33 @@ function applyThemeClass(theme: "light" | "dark") {
   }
 }
 
+function readCachedJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function clearStoredSession() {
+  localStorage.removeItem("anvaya_access_token");
+  localStorage.removeItem("anvaya_refresh_token");
+  localStorage.removeItem("anvaya_workspace_id");
+  localStorage.removeItem("anvaya_user");
+  localStorage.removeItem("anvaya_workspaces");
+}
+
 const initialTheme = (localStorage.getItem("anvaya_theme") as "light" | "dark") || "dark";
 applyThemeClass(initialTheme);
 
+const hasStoredToken = Boolean(localStorage.getItem("anvaya_access_token"));
+const cachedUser = hasStoredToken ? readCachedJson<UserProfile | null>("anvaya_user", null) : null;
+const cachedWorkspaces = hasStoredToken ? readCachedJson<WorkspaceSummary[]>("anvaya_workspaces", []) : [];
+
 export const useAppStore = create<AppState>((set, get) => ({
-  user: null,
-  workspaces: [],
+  user: cachedUser,
+  workspaces: cachedWorkspaces,
   activeWorkspaceId: localStorage.getItem("anvaya_workspace_id"),
   capabilities: null,
   theme: initialTheme,
@@ -82,28 +103,38 @@ export const useAppStore = create<AppState>((set, get) => ({
     }
     const token = localStorage.getItem("anvaya_access_token");
     if (!token) {
-      set({ initialized: true });
+      clearStoredSession();
+      set({ user: null, workspaces: [], activeWorkspaceId: null, initialized: true });
       return;
     }
     try {
-      const data = await apiRequest("/api/v1/auth/me/");
+      const data = await apiRequest("/api/v1/auth/me/", { skipWorkspaceHeader: true });
       const wsList = data.workspaces || [];
       let wsId = localStorage.getItem("anvaya_workspace_id");
       if (!wsId || !wsList.some((w: any) => w.id === wsId)) {
         wsId = wsList[0]?.id || null;
         if (wsId) localStorage.setItem("anvaya_workspace_id", wsId);
       }
+      localStorage.setItem("anvaya_user", JSON.stringify(data.user));
+      localStorage.setItem("anvaya_workspaces", JSON.stringify(wsList));
       set({ user: data.user, workspaces: wsList, activeWorkspaceId: wsId, initialized: true });
-    } catch {
-      localStorage.removeItem("anvaya_access_token");
-      localStorage.removeItem("anvaya_refresh_token");
-      set({ user: null, workspaces: [], initialized: true });
+    } catch (err) {
+      // Only clear session when the server explicitly rejects the token (401/403).
+      // Transient network errors, 502s, or CORS glitches should not log the user out.
+      if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+        clearStoredSession();
+        set({ user: null, workspaces: [], activeWorkspaceId: null, initialized: true });
+      } else {
+        set({ initialized: true });
+      }
     }
   },
 
   setSession: (user, tokens, workspaces) => {
     localStorage.setItem("anvaya_access_token", tokens.access);
     localStorage.setItem("anvaya_refresh_token", tokens.refresh);
+    localStorage.setItem("anvaya_user", JSON.stringify(user));
+    localStorage.setItem("anvaya_workspaces", JSON.stringify(workspaces));
     const wsId = workspaces[0]?.id || null;
     if (wsId) localStorage.setItem("anvaya_workspace_id", wsId);
     set({ user, workspaces, activeWorkspaceId: wsId, initialized: true });
@@ -112,11 +143,9 @@ export const useAppStore = create<AppState>((set, get) => ({
   logout: () => {
     const refresh = localStorage.getItem("anvaya_refresh_token");
     if (refresh) {
-      apiRequest("/api/v1/auth/logout/", { method: "POST", body: { refresh } }).catch(() => {});
+      apiRequest("/api/v1/auth/logout/", { method: "POST", body: { refresh }, skipWorkspaceHeader: true }).catch(() => {});
     }
-    localStorage.removeItem("anvaya_access_token");
-    localStorage.removeItem("anvaya_refresh_token");
-    localStorage.removeItem("anvaya_workspace_id");
+    clearStoredSession();
     set({ user: null, workspaces: [], activeWorkspaceId: null });
   },
 

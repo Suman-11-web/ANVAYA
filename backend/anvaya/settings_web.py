@@ -1,10 +1,17 @@
 """Web, CORS, email, and upload limits for ANVAYA."""
 import os
+from corsheaders.defaults import default_headers
 
 _default_origins = ["http://localhost:5173"]
 _env_origins = os.environ.get("CORS_ALLOWED_ORIGINS", "")
 CORS_ALLOWED_ORIGINS = [o.strip() for o in _env_origins.split(",") if o.strip()] or _default_origins
 CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = [
+    *default_headers,
+    "x-workspace-id",
+    "x-anvaya-workspace-id",
+    "x-api-key",
+]
 CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
 
 SECURE_CONTENT_TYPE_NOSNIFF = True

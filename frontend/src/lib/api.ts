@@ -33,6 +33,46 @@ export class ApiError extends Error {
   }
 }
 
+let refreshPromise: Promise<string | null> | null = null;
+
+async function refreshAccessToken(): Promise<string | null> {
+  const refresh = localStorage.getItem("anvaya_refresh_token");
+  if (!refresh) return null;
+
+  if (!refreshPromise) {
+    refreshPromise = (async () => {
+      try {
+        const res = await fetch(apiUrl("/api/v1/auth/token/refresh/"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh }),
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data?.access) {
+          localStorage.setItem("anvaya_access_token", data.access);
+          if (data.refresh) {
+            localStorage.setItem("anvaya_refresh_token", data.refresh);
+          }
+          return String(data.access);
+        }
+        return null;
+      } catch {
+        return null;
+      } finally {
+        refreshPromise = null;
+      }
+    })();
+  }
+  return refreshPromise;
+}
+
+const NO_WORKSPACE_HEADER_PATHS = [
+  "/api/v1/auth/me/",
+  "/api/v1/auth/token/refresh/",
+  "/api/v1/auth/logout/",
+];
+
 export async function apiRequest<T = any>(
   path: string,
   options: {
@@ -40,6 +80,8 @@ export async function apiRequest<T = any>(
     body?: any;
     isFormData?: boolean;
     skipAuth?: boolean;
+    skipWorkspaceHeader?: boolean;
+    _retried?: boolean;
   } = {}
 ): Promise<T> {
   const headers: Record<string, string> = {};
@@ -47,14 +89,20 @@ export async function apiRequest<T = any>(
     headers["Content-Type"] = "application/json";
   }
 
+  const skipWs =
+    options.skipWorkspaceHeader ||
+    NO_WORKSPACE_HEADER_PATHS.some((p) => path.startsWith(p));
+
   if (!options.skipAuth) {
     const token = localStorage.getItem("anvaya_access_token");
     if (token) {
       headers["Authorization"] = `Bearer ${token}`;
     }
-    const wsId = localStorage.getItem("anvaya_workspace_id");
-    if (wsId) {
-      headers["X-Workspace-ID"] = wsId;
+    if (!skipWs) {
+      const wsId = localStorage.getItem("anvaya_workspace_id");
+      if (wsId) {
+        headers["X-Workspace-ID"] = wsId;
+      }
     }
   }
 
@@ -67,6 +115,18 @@ export async function apiRequest<T = any>(
         : JSON.stringify(options.body)
       : undefined,
   });
+
+  if (
+    res.status === 401 &&
+    !options.skipAuth &&
+    !options._retried &&
+    !path.startsWith("/api/v1/auth/token/refresh/")
+  ) {
+    const newAccess = await refreshAccessToken();
+    if (newAccess) {
+      return apiRequest<T>(path, { ...options, _retried: true });
+    }
+  }
 
   if (res.status === 204) {
     return undefined as T;
