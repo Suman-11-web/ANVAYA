@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { useAppStore } from "../../stores/appStore";
 import { Button } from "../ui/Primitives";
+import { AnvayaLogo } from "../ui/AnvayaLogo";
 
 const PRODUCT_ITEMS = [
   { name: "Anvaya Studio", desc: "72-field visual form & survey builder", icon: FileText, to: "/#demo" },
@@ -80,18 +81,12 @@ export const PublicLayout: React.FC = () => {
     <div className="min-h-screen flex flex-col bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
       <header
         ref={navRef}
-        className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md"
+        className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 glass-panel"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Brand */}
-          <Link to="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-base flex items-center justify-center shadow-xs">
-              a.
-            </div>
-            <div className="flex items-baseline gap-1.5">
-              <span className="font-semibold tracking-tight text-base text-zinc-950 dark:text-white">anvaya.</span>
-              <span className="text-xs text-zinc-400 font-medium">अन्वय</span>
-            </div>
+          <Link to="/" className="shrink-0">
+            <AnvayaLogo size="md" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -291,12 +286,8 @@ export const PublicLayout: React.FC = () => {
       <footer className="border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-zinc-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-2 md:grid-cols-6 gap-8 text-sm">
           <div className="col-span-2 space-y-3">
-            <Link to="/" className="inline-flex items-center gap-2">
-              <div className="w-7 h-7 rounded-md bg-indigo-600 text-white font-bold text-sm flex items-center justify-center">
-                a.
-              </div>
-              <span className="font-semibold tracking-tight text-zinc-950 dark:text-white">anvaya.</span>
-              <span className="text-xs text-zinc-400">अन्वय</span>
+            <Link to="/" className="inline-flex">
+              <AnvayaLogo size="sm" />
             </Link>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-xs">
               Beyond Forms. Beyond Data. The intelligent forms, relational data studio, and workflow automation platform built for modern teams worldwide.

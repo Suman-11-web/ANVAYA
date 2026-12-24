@@ -43,6 +43,7 @@ import {
 import { useAppStore } from "../../stores/appStore";
 import { SUPPORTED_LOCALES, getLocaleDir } from "../../lib/i18n";
 import { CommandPalette } from "./CommandPalette";
+import { AnvayaLogo } from "../ui/AnvayaLogo";
 
 const NAV_GROUPS = [
   {
@@ -144,16 +145,8 @@ export const DashboardLayout: React.FC = () => {
   const renderSidebarContent = (isMobile = false) => (
     <>
       <div className="h-14 px-3.5 flex items-center justify-between border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <Link to="/app" className="flex items-center gap-2 overflow-hidden">
-          <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-xs">
-            a.
-          </div>
-          {(!sidebarCollapsed || isMobile) && (
-            <div className="leading-tight truncate">
-              <span className="font-semibold tracking-tight text-sm text-zinc-950 dark:text-white">anvaya.</span>
-              <span className="ml-1.5 text-[10px] text-zinc-400">अन्वय</span>
-            </div>
-          )}
+        <Link to="/app" className="flex items-center overflow-hidden">
+          <AnvayaLogo size="sm" showWordmark={!sidebarCollapsed || isMobile} />
         </Link>
         {isMobile ? (
           <button onClick={() => setMobileNavOpen(false)} className="p-1 text-zinc-400 hover:text-zinc-700">

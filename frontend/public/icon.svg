@@ -1,4 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#4f46e5"/>
-  <text x="64" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="68" fill="#ffffff">a.</text>
+<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="52%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M32 13L49 47.5H40.5L36.8 39.5H27.2L23.5 47.5H15L32 13Z" fill="url(#mark)"/>
+  <path d="M32 23.2L35.2 31.2H28.8L32 23.2Z" fill="#4F46E5"/>
+  <circle cx="32" cy="13" r="3.6" fill="#67E8F9"/>
+  <circle cx="17.8" cy="47.5" r="3.2" fill="#FFFFFF"/>
+  <circle cx="46.2" cy="47.5" r="3.2" fill="#FFFFFF"/>
 </svg>
